@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera - Premium Ambient Music Player</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Blobs -->
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Application Wrapper -->
+    <div class="app-container">
+        <!-- Sidebar Navigation (Premium Touch) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="music-4" class="logo-icon"></i>
+                <span class="logo-text">Aethera</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="compass"></i>
+                    <span>Discover</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-favorites">
+                    <i data-lucide="heart"></i>
+                    <span>Favorites</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="library"></i>
+                    <span>Library</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="sliders"></i>
+                    <span>Equalizer</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="User profile" class="avatar">
+                    <div class="user-info">
+                        <span class="username">Premium User</span>
+                        <span class="user-status">HiFi Audio</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Glassmorphic Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Left Panel: Main Player -->
+                <section class="player-panel glass-card">
+                    <!-- Album Art Cover Frame -->
+                    <div class="cover-wrapper">
+                        <img src="" alt="Album Art" id="track-cover" class="track-cover">
+                        <!-- Canvas Visualizer Overlay -->
+                        <canvas id="visualizer" class="visualizer-canvas"></canvas>
+                        
+                        <!-- Visualizer Toggle Overlay Button -->
+                        <button class="visualizer-toggle" id="toggle-visualizer" title="Toggle Real-Time Visualizer">
+                            <i data-lucide="activity"></i>
+                        </button>
+                    </div>
+
+                    <!-- Song Info -->
+                    <div class="song-meta">
+                        <div class="song-titles">
+                            <h2 id="track-title" class="track-title">Loading track...</h2>
+                            <p id="track-artist" class="track-artist">Please wait</p>
+                        </div>
+                        <button class="action-btn favorite-btn" id="favorite-toggle" title="Add to Favorites">
+                            <i data-lucide="heart" class="heart-icon"></i>
+                        </button>
+                    </div>
+
+                    <!-- Audio Timeline Control -->
+                    <div class="timeline-container">
+                        <span class="time-label" id="current-time">0:00</span>
+                        <div class="progress-bar-wrapper">
+                            <input type="range" id="progress-slider" class="progress-slider" min="0" max="100" value="0">
+                            <div class="progress-fill" id="progress-fill"></div>
+                            <!-- Bubble tooltip that displays scrub time -->
+                            <div class="progress-tooltip" id="progress-tooltip">0:00</div>
+                        </div>
+                        <span class="time-label" id="total-duration">0:00</span>
+                    </div>
+
+                    <!-- Audio Transport / Control Buttons -->
+                    <div class="controls-container">
+                        <button class="control-btn secondary" id="shuffle-btn" title="Shuffle Mode">
+                            <i data-lucide="shuffle"></i>
+                        </button>
+                        
+                        <button class="control-btn primary-skip" id="prev-btn" title="Previous Track">
+                            <i data-lucide="skip-back"></i>
+                        </button>
+                        
+                        <button class="control-btn play-pause-btn" id="play-btn" title="Play / Pause">
+                            <div class="play-icon-wrapper">
+                                <i data-lucide="play" id="play-icon"></i>
+                            </div>
+                        </button>
+                        
+                        <button class="control-btn primary-skip" id="next-btn" title="Next Track">
+                            <i data-lucide="skip-forward"></i>
+                        </button>
+                        
+                        <button class="control-btn secondary" id="repeat-btn" title="Repeat Mode">
+                            <i data-lucide="repeat"></i>
+                        </button>
+                    </div>
+
+                    <!-- Volume and WebAudio Setup Indicator -->
+                    <div class="footer-controls">
+                        <div class="volume-container">
+                            <button class="action-btn" id="mute-btn" title="Mute/Unmute">
+                                <i data-lucide="volume-2" id="volume-icon"></i>
+                            </button>
+                            <div class="volume-slider-wrapper">
+                                <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="70">
+                                <div class="volume-fill" id="volume-fill"></div>
+                            </div>
+                        </div>
+                        <div class="audio-badge">
+                            <span class="badge-dot"></span>
+                            <span class="badge-text" id="visualizer-status">Visualizer Ready</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Panel: Playlist Drawer and Queue -->
+                <section class="playlist-panel glass-card">
+                    <div class="playlist-header">
+                        <div class="playlist-title-area">
+                            <h3>Next Up</h3>
+                            <span class="track-count" id="queue-count">0 Songs</span>
+                        </div>
+                        
+                        <!-- Search and Filter -->
+                        <div class="search-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="playlist-search" placeholder="Search track, artist...">
+                        </div>
+                    </div>
+
+                    <!-- Interactive Track List Queue -->
+                    <div class="tracklist-container" id="tracklist-container">
+                        <!-- Javascript will dynamically inject list elements here -->
+                    </div>
+
+                    <!-- Now Playing Quick Glance / Bottom Status bar for details -->
+                    <div class="visualizer-indicator-pane">
+                        <div class="viz-bars-container" id="viz-bars">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="viz-desc">Real-time spectrum rendering enabled</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- HTML5 Audio Core Element (hidden) -->
+    <audio id="audio-player" crossorigin="anonymous"></audio>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
